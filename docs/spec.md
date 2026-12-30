@@ -65,12 +65,12 @@ Gaps and conflicts found while reading the intent. Each has the decision this sp
 
 ### Dashboard
 
-- R-26 Summary tiles: open pipeline value, expected revenue, revenue won in the last 12 months, deals won in the last 12 months, overdue follow-ups.
+- R-26 Summary figures: open pipeline value, expected revenue, revenue won in the last 12 months, deals won in the last 12 months. The overdue follow-up count is stated in the greeting line and shown by the follow-up cards (R-31).
 - R-27 Line chart: revenue won per month for the last 12 months, the current month last, empty months shown as zero. A deal counts in the month of its close date.
 - R-28 Bar chart: number of deals won per month, same range.
-- R-29 Pipeline visual: the funnel from concern 3, each bar labelled with its value and deal count. Beside it, open value and expected revenue per open stage.
+- R-29 Pipeline visual: the funnel from concern 3, each bar labelled with its value and deal count. Beside it, a column chart of open value per open stage, with each stage's expected revenue shown on hover.
 - R-30 Recent activity: the 10 latest activities and stage changes across everything, each linking to its contact or deal.
-- R-31 Follow-ups: not-done follow-ups, overdue first (oldest first), then upcoming by date. Overdue ones are marked in Raspberry. Each has a "Mark done" action and links to its parent. Marking done updates the tiles and list at once.
+- R-31 Follow-ups: shown first on the dashboard as cards, up to five, with a link to the full list when there are more. Not-done follow-ups only, overdue first (oldest first), then upcoming by date. Overdue ones are marked in Raspberry. Each has a "Mark done" action and links to its parent. Marking done updates the tiles and list at once.
 - R-32 Every dashboard figure is computed from the stored data and matches the tables.
 
 ### Data and running
@@ -125,12 +125,14 @@ Errors use FastAPI's standard shape, with a plain-English `detail` the UI can sh
 
 ### Screens and layout
 
-- Fixed left sidebar with the five sections and the Accountable name, with a short tagline in Instrument Serif. Content area on the `#F0F4F5` page background with white rounded panels, no outlines; separation comes from spacing and a very soft shadow.
+Direction chosen: mockup C, `docs/mockups/c-follow-ups-first.html` (screenshots beside it). The mockup is the visual reference for layout, spacing and color use.
+
+- Narrow white icon rail on the left (76 px) with the five sections, each an icon over a short label (Home, Orgs, People, Deals, Pipeline); the current one is filled Midnight. Content area on the `#F0F4F5` page background with white rounded panels, no outlines; separation comes from spacing and a very soft shadow. The Instrument Serif accent appears in the dashboard greeting line.
 - Page header: title, then the primary action (Sea Green button, Midnight text).
 - Tables: sticky header, row hover, numbers and money in JetBrains Mono, right-aligned. Status and stage shown as small colored pills. Row actions as icon buttons with labels for assistive tech.
 - Forms and record edits in a right-hand drawer; delete in a centered dialog with a Raspberry confirm button and the counts spelled out.
-- Pipeline: six horizontally laid columns that fit a laptop screen at 1280 px wide, and scroll sideways below that. Column header colored by stage, with count, value and expected revenue. A dragged card lifts with a shadow and a drop indicator shows the target position.
-- Dashboard: row of five tiles; below, the line chart and bar chart side by side; below, the funnel panel (wide) next to follow-ups; recent activity underneath. Chart series use Sea Green for revenue and Cerulean for deal counts; the funnel bars use the stage colors.
+- Pipeline: six white columns on the page background that fit a laptop screen at 1280 px wide, and scroll sideways below that. Open columns are wider than Won and Lost. Each column has a solid stage-colored header with the deal count, and a line under it with value and expected revenue (value only for Won and Lost). Cards are light grey on the white column; Won and Lost cards are compact. A dragged card lifts with a shadow and a Sea Green tinted slot shows the target position.
+- Dashboard, top to bottom: a greeting with one serif line saying how many follow-ups are overdue; a row of up to five follow-up cards (overdue in Raspberry with white text, then upcoming in white), each with "Mark done"; a strip of four figures (open pipeline, expected revenue, revenue won, deals won); the line chart (Sea Green) and the bar chart (Marigold) side by side; open value by stage as a column chart next to the funnel as horizontal bars in stage colors; recent activity as a list with a colored dot per activity type.
 - Empty states have one plain sentence and an action, for example "No contacts yet. Add the first one." Loading shows panel skeletons. Server errors show a toast with the `detail` text.
 
 ### Brand

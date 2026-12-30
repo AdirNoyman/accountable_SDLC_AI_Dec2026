@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mockup A: Classic sidebar</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="brand.css">
+<style>
+  .app { display: grid; grid-template-columns: 232px 1fr; min-height: 100vh; }
+  aside { background: var(--midnight); color: var(--sea-mist); padding: 24px 14px; display: flex; flex-direction: column; gap: 6px; }
+  .logo { font-size: 22px; font-weight: 700; color: #fff; padding: 0 12px; }
+  .tag { padding: 0 12px 22px; font-size: 17px; color: var(--sea-mist); opacity: .85; }
+  .nav { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; color: var(--sea-mist); font-weight: 500; cursor: pointer; }
+  .nav.on { background: rgba(6, 214, 160, .16); color: var(--sea-green); }
+  main { padding: 28px 32px 40px; min-width: 0; }
+  .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; }
+  h1 { font-size: 28px; font-weight: 700; }
+  h2 { font-size: 16px; font-weight: 600; }
+  .sub { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-bottom: 16px; }
+  .tile .label { font-size: 12px; color: var(--muted); font-weight: 500; }
+  .tile .num { font-size: 24px; font-weight: 600; margin-top: 8px; }
+  .tile .note { font-size: 12px; margin-top: 4px; color: var(--muted); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .grid3 { display: grid; grid-template-columns: 1.55fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .ph { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+  .fun { display: grid; grid-template-columns: 104px 1fr; gap: 10px 14px; align-items: center; }
+  .fun .bar { height: 34px; border-radius: 9px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; font-size: 12px; font-weight: 600; }
+  .side { margin-top: 18px; padding-top: 4px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .side div { background: var(--page); border-radius: 12px; padding: 10px 12px; }
+  .side span.mono { font-size: 11px; }
+  .side b { display: block; font-size: 13px; margin-top: 4px; font-weight: 600; }
+  .item { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; }
+  .item + .item { margin-top: 2px; }
+  .item .t { font-weight: 500; }
+  .item .p { font-size: 12px; color: var(--muted); }
+  .due { font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .done { font-size: 12px; color: var(--green-text); font-weight: 600; margin-top: 3px; text-align: right; }
+  .row { display: grid; grid-template-columns: 76px 1fr auto; gap: 12px; padding: 10px 0; align-items: baseline; }
+  .tp { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; text-align: center; background: var(--page); }
+  /* pipeline */
+  .totals { display: flex; gap: 28px; }
+  .totals .k { font-size: 12px; color: var(--muted); }
+  .totals .v { font-size: 20px; font-weight: 600; }
+  .board { display: grid; grid-template-columns: repeat(6, minmax(176px, 1fr)); gap: 12px; align-items: start; }
+  .col { background: #E7EEF0; border-radius: 16px; padding: 10px; }
+  .ch { border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; }
+  .ch .n { display: flex; justify-content: space-between; font-weight: 600; }
+  .ch .s { font-size: 11px; margin-top: 4px; opacity: .92; display: grid; gap: 1px; }
+  .card { background: #fff; border-radius: 12px; padding: 12px; margin-bottom: 8px; box-shadow: var(--shadow); cursor: grab; }
+  .card .nm { font-weight: 600; font-size: 13px; }
+  .card .og { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .card .ft { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-size: 12px; }
+  .lifted { transform: rotate(2.5deg); box-shadow: 0 14px 30px rgba(7, 59, 76, .22); position: relative; }
+  .slot { height: 62px; border-radius: 12px; background: rgba(6, 214, 160, .22); margin-bottom: 8px; }
+  .add { display: flex; align-items: center; gap: 6px; padding: 8px 6px; font-size: 13px; font-weight: 500; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="logo">Accountable</div>
+    <div class="tag serif">Know where you stand.</div>
+    <div id="nav"></div>
+  </aside>
+  <main id="view"></main>
+</div>
+<script src="data.js"></script>
+<script>
+const NAV = [["dashboard", "Dashboard"], ["organizations", "Organizations"], ["contacts", "Contacts"], ["deals", "Deals"], ["pipeline", "Pipeline"]];
+
+function dashboard() {
+  const tiles = [
+    ["Open pipeline", usd(OPEN_VALUE), OPEN.length + " open deals"],
+    ["Expected revenue", usd(EXPECTED), "Value times probability"],
+    ["Revenue won, 12 months", usd(WON_REVENUE_TOTAL), "Jan to Dec 2026"],
+    ["Deals won, 12 months", String(WON_COUNT_TOTAL), "Average " + usd(Math.round(WON_REVENUE_TOTAL / WON_COUNT_TOTAL))],
+    ["Overdue follow-ups", String(OVERDUE_COUNT), "Oldest is 8 days late"],
+  ];
+  const maxF = FUNNEL[0].value;
+  const openStages = ["New", "Qualified", "Proposal", "Negotiation"];
+  return `
+  <div class="head"><div><h1>Dashboard</h1><p class="sub">Wednesday, December 30</p></div><button class="btn">${icon("plus", 16)} Add deal</button></div>
+  <div class="tiles">${tiles.map(([l, n, s], i) => `<div class="panel tile"><div class="label">${l}</div><div class="num mono" style="${i === 4 ? "color:var(--raspberry)" : ""}">${n}</div><div class="note">${s}</div></div>`).join("")}</div>
+  <div class="grid2">
+    <div class="panel"><div class="ph"><h2>Revenue won by month</h2><span class="sub mono">USD</span></div>${lineSvg(WON_REVENUE, MONTHS, { w: 620, h: 250, area: true, color: "#06D6A0", stroke: "#06D6A0" })}</div>
+    <div class="panel"><div class="ph"><h2>Deals won by month</h2><span class="sub">Number of deals</span></div>${barSvg(WON_COUNT, MONTHS, { w: 620, h: 250, color: "#118AB2", max: 6, dimOthers: true })}</div>
+  </div>
+  <div class="grid3">
+    <div class="panel"><div class="ph"><h2>Sales funnel</h2><span class="sub">Value of deals at each stage or later</span></div>
+      <div class="fun">${FUNNEL.map((f) => { const s = stage(f.key); return `<div style="font-weight:500">${f.key}</div><div><div class="bar" style="width:${Math.max(18, (f.value / maxF) * 100)}%;background:${s.color};color:${s.ink}"><span>${f.count} deals</span><span class="mono">${usdK(f.value)}</span></div></div>`; }).join("")}</div>
+      <div class="side">${openStages.map((k) => { const ds = OPEN.filter((d) => d.stage === k); return `<div><span class="sub">${k} now</span><b class="mono">${usdK(sum(ds.map((d) => d.value)))}</b><span class="sub mono">${usdK(sum(ds.map((d) => (d.value * prob(d)) / 100)))} expected</span></div>`; }).join("")}</div>
+    </div>
+    <div class="panel"><div class="ph"><h2>Follow-ups</h2><span class="sub">Overdue first</span></div>
+      ${FOLLOWUPS.map((f) => { const d = daysFromToday(f.due); const od = d < 0; return `<div class="item"><div><div class="t">${f.text}</div><div class="p">${f.parent}</div></div><div><div class="due mono" style="color:${od ? "var(--raspberry)" : "var(--midnight)"}">${od ? Math.abs(d) + " days late" : d === 0 ? "Today" : d === 1 ? "Tomorrow" : fmtDate(f.due)}</div><div class="done">Mark done</div></div></div>`; }).join("")}
+    </div>
+  </div>
+  <div class="panel"><div class="ph"><h2>Recent activity</h2></div>
+    ${ACTIVITY.map((a) => `<div class="row"><span class="tp">${a.type}</span><span>${a.text} <span class="muted">on ${a.parent}</span></span><span class="muted mono" style="font-size:12px">${a.when}</span></div>`).join("")}
+  </div>`;
+}
+
+function pipeline() {
+  return `
+  <div class="head"><div><h1>Pipeline</h1><p class="sub">Drag a card to change its stage or its place in a column</p></div>
+    <div class="totals"><div><div class="k">Open value</div><div class="v mono">${usd(OPEN_VALUE)}</div></div><div><div class="k">Expected revenue</div><div class="v mono">${usd(EXPECTED)}</div></div></div></div>
+  <div class="board">${STAGES.map((s) => {
+    const ds = DEALS.filter((d) => d.stage === s.key);
+    const val = sum(ds.map((d) => d.value)), exp = Math.round(sum(ds.map((d) => (d.value * prob(d)) / 100)));
+    const cards = ds.map((d, i) => {
+      const lifted = d.id === 9;
+      return `<div class="card ${lifted ? "lifted" : ""}"><div class="nm">${d.name}</div><div class="og">${d.org}</div>
+        <div class="ft"><span class="mono" style="font-weight:600">${usd(d.value)}</span>${isLate(d) ? '<span class="pill late">Late</span>' : `<span class="muted mono">${fmtDate(d.close)}</span>`}</div></div>`;
+    }).join("");
+    const slot = s.key === "Negotiation" ? '<div class="slot"></div>' : "";
+    return `<div class="col"><div class="ch" style="background:${s.color};color:${s.ink}"><div class="n"><span>${s.key}</span><span class="mono">${ds.length}</span></div><div class="s mono"><span>${usd(val)}</span>${isOpen(ds[0] || { stage: s.key }) ? `<span>${usd(exp)} expected</span>` : ""}</div></div>${slot}${cards}<div class="add">${icon("plus", 15)} Add deal</div></div>`;
+  }).join("")}</div>`;
+}
+
+function render() {
+  const v = currentView();
+  document.getElementById("nav").innerHTML = NAV.map(([k, l]) => `<a class="nav ${k === v ? "on" : ""}" href="#${k}">${icon(k)} ${l}</a>`).join("");
+  document.getElementById("view").innerHTML = v === "pipeline" ? pipeline() : dashboard();
+}
+addEventListener("hashchange", render); render();
+</script>
+</body>
+</html>
