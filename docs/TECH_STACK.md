@@ -7,10 +7,17 @@ The frontend gets its data from the backend's JSON API. The backend keeps the da
 
 Prefer popular, well-supported libraries to custom code, such as for the data tables, the charts and the drag-and-drop pipeline. Don't hand-roll what a mature library does well.
 
+Libraries chosen in `docs/spec.md`:
+
+- Frontend: React Router (pages), TanStack Query (server data), TanStack Table (data tables), dnd-kit (drag-and-drop pipeline, keyboard accessible), Recharts (charts), React Hook Form with Zod (forms)
+- Fonts are bundled as npm packages (`@fontsource/instrument-sans`, `@fontsource/instrument-serif`, `@fontsource/jetbrains-mono`), so the app makes no requests to the internet
+- The database file is `data/accountable.db` (git-ignored); the tests point the backend at their own file through an environment variable
+
 For now it runs locally. Later, Supabase will provide sign-in and the database, and the app will be deployed to Render.
 
 Commands are npm scripts in a `package.json` at the repo root, with `frontend/` as an npm workspace, so they work the same on Mac, Linux and Windows:
 
+- `npm install` installs the frontend packages and, through a `postinstall` script, runs `uv sync` for the backend (Node and uv must be installed first)
 - `npm run dev` starts the backend and the frontend together
 - `npm test` runs all the tests and fails if any test fails
 - `npm run seed` resets the database to the sample data
