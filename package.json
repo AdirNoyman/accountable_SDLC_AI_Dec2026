@@ -1,0 +1,19 @@
+{
+  "name": "accountable",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": ["frontend"],
+  "scripts": {
+    "postinstall": "node scripts/postinstall.mjs",
+    "dev": "node scripts/dev.mjs",
+    "seed": "node scripts/seed.mjs",
+    "test": "node scripts/test.mjs",
+    "test:backend": "node scripts/run-uv.mjs pytest",
+    "test:frontend": "npm run test --workspace frontend",
+    "test:e2e": "playwright test -c e2e"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.0"
+  }
+}

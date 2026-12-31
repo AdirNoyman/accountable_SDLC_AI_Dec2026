@@ -77,3 +77,9 @@ Thumbs.db
 logs/
 *.log
 tmp/
+
+# Accountable
+data/
+e2e/screenshots/
+e2e/.tmp/
+e2e/test-results/
