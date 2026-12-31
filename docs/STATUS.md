@@ -8,6 +8,8 @@
 
 - Three dashboard and pipeline mockups in `docs/mockups/` (A classic sidebar, B top navigation, C follow-ups first), with screenshots beside each. Mockup C (follow-ups first) chosen as the design direction and written into the Screens and layout section of `docs/spec.md`.
 
+- Build plan written in `docs/plan.md`: files that change, phased order of work, risks and proof (2026-12-31).
+
 ## Not started
 
 - Implementation: no application code yet.
@@ -15,4 +17,4 @@
 
 ## Next
 
-- Plan the build against the success criteria in `docs/intent.md`.
+- Review `docs/plan.md`, then start Phase 0 (scaffolding).
